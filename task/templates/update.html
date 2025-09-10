@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Task{% endblock %}
+
+{% block content %}
+<div>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form }}
+      {% for field in update_form %}
+            <div>
+                <label for="{{ field.id_for_label }}">
+                  {{ field.label }}
+                  {% if field.field.required %}
+                      <span style="color: red;">*</span>
+                  {% endif %}
+                </label>
+                {{ field }}
+            </div>
+      {% endfor %}
+   
+      <button type="submit">Update Task</button>
+    </form>
+  </div>
+
+{% endblock %}

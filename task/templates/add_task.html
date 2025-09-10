@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Task{% endblock %}
+
+{% block content %}
+       <!-- {{form.as_p }} -->
+  <div>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      
+    
+      {% for field in form %}
+            <div>
+                {% if field.name != 'user' %}
+                  <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {% if field.field.required %}
+                    <span style="color: red;">*</span>
+                    {% endif %}
+                  </label>
+                {% endif %}
+                {{ field }}
+            </div>
+      {% endfor %}
+      <button type="submit" class="submit">AddTask</button>
+    </form>
+  </div>
+       
+{% endblock content %}

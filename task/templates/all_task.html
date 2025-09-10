@@ -1,0 +1,35 @@
+<!-- {% extends 'base.html' %}
+
+{% block title %}All Tasks{% endblock %}
+
+{% block content %}
+<div class="all-task-container">
+  <h2>All Tasks</h2>
+
+  {% if tasks %}
+    {% for task in tasks %}
+      <div class="task-box">
+        <h3>{{ task.title }}</h3>
+        <p><strong>Endline Date:</strong> {{ task.endline_date }}</p>
+        <p><strong>Description:</strong> {{ task.description }}</p>
+
+        {% if task.image %}
+          <img src="{{ task.image.url }}" alt="Image for {{ task.title }}" style="max-width: 200px; margin-top: 10px; border-radius: 8px;">
+        {% endif %}
+
+        <div class="task-actions">
+          <a href="{% url 'update' task.id %}">Update</a>
+          <a href="{% url 'delete' task.id %}">Delete</a>
+
+          <form action="{% url 'submit_task' task.id %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" >Submit</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No tasks available.</p>
+  {% endif %}
+</div>
+{% endblock %} -->

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="center-container">
+  
+
+  {% if request.user.is_authenticated %}
+      <h1>Welcome  {{request.user}}</h1>
+    <button><a href="{% url 'add_task'%}" class="btn">ADD</a></button>
+    <!-- <button><a href="{% url 'add_task'%}" class="btn">Add</a></button> -->
+
+  {% else %}
+    <h1>"Your task journey starts here — Sign up to get started!!"😉👍</h1>
+    <button><a href="{% url 'login'%}" class="btn">Add</a></button>
+                
+  {% endif %}
+  
+</div>
+{% endblock %}
+
+
+

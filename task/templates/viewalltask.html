@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="all-task-container">
+  <h2>COMPLETED TASKS</h2>
+  {% if completed_tasks %}
+    {% for task in completed_tasks %}
+      <div class="task-box">
+        <p><strong>Title : </strong>{{ task.title }}</p>
+        <p><strong>Endline Date:</strong> {{ task.endline_date }}</p>
+        <p><strong>Description:</strong> {{ task.description }}</p>
+
+        {% if task.image %}
+          <img src="{{ task.image.url }}" alt="Image for {{ task.title }}" style="max-width: 200px; margin-top: 10px; border-radius: 8px;">
+        {% endif %}
+
+        <div class="task-actions">
+          <a href="{% url 'update' task.id %}">Update</a>
+          <a href="{% url 'delete' task.id %}">Delete</a>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No completed tasks available.</p>
+  {% endif %}
+</div>
+
+<div class="all-task-container">
+  <h2>INCOMPLETE TASKS</h2>
+  {% if incomplete_tasks %}
+    {% for task in incomplete_tasks %}
+      <div class="task-box">
+        <p><strong>Title : </strong> {{ task.title }}</p>
+        <p><strong>Endline Date:</strong> {{ task.endline_date }}</p>
+        <p><strong>Description:</strong> {{ task.description }}</p>
+
+        {% if task.image %}
+          <img src="{{ task.image.url }}" alt="Image for {{ task.title }}" style="max-width: 200px; margin-top: 10px; border-radius: 8px;">
+        {% endif %}
+
+        <div class="task-actions">
+          <a href="{% url 'update' task.id %}">Update</a>
+          <a href="{% url 'delete' task.id %}">Delete</a>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No incomplete tasks available.</p>
+  {% endif %}
+</div>
+{% endblock %}

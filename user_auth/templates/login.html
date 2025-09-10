@@ -1,0 +1,23 @@
+{% extends 'base.html'%}
+
+{%block content%}
+<br>
+<form method="post" class="form-container">
+    {% csrf_token%}
+    {{login_form}}
+
+    <br>
+    <button type="submit" class="submit">Submit</button>
+</form>
+
+<!-- <p style="color: white;">Don't have an account? <a href="{%url 'signup'%}">Signup</a></p> -->
+{% if messages %}
+    <div class="messages-container">
+        {% for msg in messages %}
+            <p class="message {{ msg.tags }}">{{ msg }}</p>
+        {% endfor %}
+    </div>
+{% endif  %}
+
+
+{% endblock%}

@@ -1,0 +1,18 @@
+<nav id="nav_one" class="nav-container">
+  <div id="logo">
+    <a href="{% url 'home' %}">
+      <img src="https://tse1.mm.bing.net/th?id=OIP.gXio0eiNAlnAGaz5mZBnNQAAAA&pid=Api&P=0&h=180"  height="100" width="100" alt="Logo">
+      
+    </a>
+  </div>
+
+  <ul id="nav-links">
+     {% if request.user.is_authenticated %}
+            <li><a href="{% url 'viewall' %}">Viewall</a></li> 
+            <li><a href="{%url 'logout'%}">LogOut</a></li>
+     {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'signup' %}">SignUp</a></li>
+     {% endif %}
+  </ul>
+</nav>
